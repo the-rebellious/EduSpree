@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpree - Bitz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none !important;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Desktop Container - Phone Resolution */
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header - White Navigation Bar */
+        .reels-header {
+            background: white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 15px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: #262626;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .reels-title {
+            color: #262626;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .cart-btn {
+            color: #262626;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Reels Container */
+        .reels-container {
+            flex: 1;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+        }
+
+        /* Individual Reel */
+        .reel {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        /* Video Player */
+        .reel-video {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Side Actions - Now inside each reel */
+        .side-actions {
+            position: absolute;
+            right: 12px;
+            bottom: 80px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .action-button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s;
+        }
+
+        .action-button:hover {
+            transform: scale(1.1);
+        }
+
+        .action-text {
+            color: white;
+            font-size: 12px;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        /* Bottom Info - Now inside each reel */
+        .reel-info {
+            position: absolute;
+            bottom: 80px;
+            left: 12px;
+            right: 80px;
+            z-index: 100;
+            color: white;
+        }
+
+        .reel-username {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reel-description {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .reel-music {
+            font-size: 12px;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #dbdbdb;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            font-size: 24px;
+            color: #262626;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-btn.active {
+            opacity: 1;
+            color: #0095f6;
+        }
+
+        .nav-btn:hover {
+            opacity: 1;
+        }
+
+        /* Loading State */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .loader {
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 2px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            body {
+                background: #f0f2f5;
+                align-items: stretch;
+                min-height: 100vh;
+            }
+
+            .app-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* Hide scrollbar */
+        .reels-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .reels-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="reels-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="reels-title">Edu Bites</div>
+            <a class="cart-btn" href="cart.html">🛒</a>
+        </div>
+
+        <!-- Reels Container -->
+        <div class="reels-container" id="reelsContainer">
+            <!-- Loading State -->
+            <div class="reel" id="loadingReel">
+                <div class="loading">
+                    <div class="loader"></div>
+                    <div>Loading educational content...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a class="nav-btn" onclick="goBack()">🏠</a>
+            <a class="nav-btn" href="">🔍</a>
+            <a class="nav-btn" href="plus.html">➕</a>
+            <a class="nav-btn active" href="bites.html">📖</a>
+            <a class="nav-btn" href="profile.html">👤</a>
+        </nav>
+    </div>
+
+    <script>
+        // Configuration - YOUR SPECIFIC PLAYLIST
+        const YOUTUBE_API_KEY = 'AIzaSyD7IgbKG6A4tCoGAYRek-dr166X1y6GjQE';
+        const PLAYLIST_ID = 'PLTHKICzxN6IsQASjVLUdtSJUKcygq0WOZ'; // Your shorts playlist
+
+        let currentVideoIndex = 0;
+        let videos = [];
+        let isLoading = false;
+
+        // Format numbers for display
+        function formatNumber(num) {
+            if (!num) return '0';
+            const number = parseInt(num);
+            if (number >= 1000000) return (number / 1000000).toFixed(1) + 'M';
+            if (number >= 1000) return (number / 1000).toFixed(1) + 'K';
+            return number.toString();
+        }
+
+        // Fetch videos from your specific playlist
+        async function fetchPlaylistVideos() {
+            if (isLoading) return getSampleVideos();
+            
+            try {
+                isLoading = true;
+                console.log('🎬 Fetching from playlist:', PLAYLIST_ID);
+
+                // Step 1: Get playlist items
+                const playlistUrl = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${PLAYLIST_ID}&maxResults=50&key=${YOUTUBE_API_KEY}`;
+                console.log('📡 Playlist URL:', playlistUrl);
+                
+                const playlistResponse = await fetch(playlistUrl);
+                
+                if (!playlistResponse.ok) {
+                    const errorText = await playlistResponse.text();
+                    throw new Error(`Playlist API failed: ${playlistResponse.status} - ${errorText}`);
+                }
+
+                const playlistData = await playlistResponse.json();
+                console.log('📋 Playlist response:', playlistData);
+
+                if (!playlistData.items?.length) {
+                    throw new Error('No videos found in this playlist');
+                }
+
+                // Step 2: Get video details for all videos in playlist
+                const videoIds = playlistData.items.map(item => item.snippet.resourceId.videoId).join(',');
+                console.log('🎥 Video IDs to fetch:', videoIds);
+
+                const videosUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,status,contentDetails&id=${videoIds}&key=${YOUTUBE_API_KEY}`;
+                console.log('📡 Videos URL:', videosUrl);
+
+                const videosResponse = await fetch(videosUrl);
+                
+                if (!videosResponse.ok) {
+                    const errorText = await videosResponse.text();
+                    throw new Error(`Videos API failed: ${videosResponse.status} - ${errorText}`);
+                }
+
+                const videosData = await videosResponse.json();
+                console.log('📊 Videos response:', videosData);
+
+                // Step 3: Process videos (including unlisted ones from your playlist)
+                const processedVideos = videosData.items.map((video, index) => {
+                    const description = video.snippet.description || 'Educational content from EduSpree';
+                    const viewCount = video.statistics?.viewCount || '0';
+                    const likeCount = video.statistics?.likeCount || '0';
+                    
+                    // Get duration for shorts detection (but won't show SHORT badge)
+                    const duration = video.contentDetails?.duration || 'PT0S';
+                    const isShort = checkIfShort(duration);
+
+                    console.log(`Video ${index + 1}: ${video.snippet.title} - Duration: ${duration} - Short: ${isShort}`);
+
+                    return {
+                        id: video.id,
+                        title: video.snippet.title,
+                        description: description.length > 120 ? description.substring(0, 120) + '...' : description,
+                        channelTitle: video.snippet.channelTitle,
+                        publishedAt: video.snippet.publishedAt,
+                        viewCount: formatNumber(viewCount),
+                        likeCount: formatNumber(likeCount),
+                        privacyStatus: video.status?.privacyStatus || 'unknown',
+                        duration: duration,
+                        isShort: isShort,
+                        embedUrl: `https://www.youtube.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&showinfo=0&rel=0&modestbranding=1&disablekb=1&start=0&end=0`
+                    };
+                });
+
+                console.log(`✅ Successfully processed ${processedVideos.length} videos from your playlist`);
+                console.log(`📱 Videos found: ${processedVideos.length}`);
+                
+                return processedVideos.length > 0 ? processedVideos : getSampleVideos();
+
+            } catch (error) {
+                console.error('❌ Playlist fetch error:', error);
+                console.log('🔄 Falling back to sample videos');
+                return getSampleVideos();
+            } finally {
+                isLoading = false;
+            }
+        }
+
+        // Check if video is a short (under 60 seconds)
+        function checkIfShort(duration) {
+            try {
+                // Duration format: PT1M30S or PT45S
+                const match = duration.match(/PT(?:(\d+)M)?(?:(\d+)S)?/);
+                if (!match) return false;
+                
+                const minutes = parseInt(match[1] || '0');
+                const seconds = parseInt(match[2] || '0');
+                const totalSeconds = minutes * 60 + seconds;
+                
+                return totalSeconds <= 60; // 60 seconds or less = Short
+            } catch (error) {
+                console.log('Duration parse error:', error);
+                return false;
+            }
+        }
+
+        // Sample videos for fallback
+        function getSampleVideos() {
+            return [
+                {
+                    id: 'jNQXAC9IVRw',
+                    title: 'Sample: First YouTube Video Ever',
+                    description: 'Historic moment - the very first video uploaded to YouTube! 📚',
+                    channelTitle: 'Sample Content',
+                    viewCount: '284M',
+                    likeCount: '8.9M',
+                    isShort: false,
+                    embedUrl: 'https://www.youtube.com/embed/jNQXAC9IVRw?autoplay=1&mute=1&loop=1&playlist=jNQXAC9IVRw&controls=0&showinfo=0&rel=0&modestbranding=1&disablekb=1'
+                },
+                {
+                    id: '9bZkp7q19f0',
+                    title: 'Sample: TEDx Communication Tips',
+                    description: 'Learn to communicate effectively in presentations! 🎤',
+                    channelTitle: 'Educational Sample',
+                    viewCount: '42M',
+                    likeCount: '1.2M',
+                    isShort: false,
+                    embedUrl: 'https://www.youtube.com/embed/9bZkp7q19f0?autoplay=1&mute=1&loop=1&playlist=9bZkp7q19f0&controls=0&showinfo=0&rel=0&modestbranding=1&disablekb=1'
+                }
+            ];
+        }
+
+        // FIXED: Create reel element WITH individual video info
+        function createReel(video, index) {
+            return `
+                <div class="reel" data-index="${index}">
+                    <iframe 
+                        class="reel-video" 
+                        src="${video.embedUrl}"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+
+                    <!-- Side Actions - Individual for each video -->
+                    <div class="side-actions">
+                        <div>
+                            <button class="action-button" onclick="toggleLike(${index})">♡</button>
+                            <div class="action-text">${video.likeCount}</div>
+                        </div>
+                        <div>
+                            <button class="action-button" onclick="bookmarkVideo(${index})">🔖</button>
+                        </div>
+                    </div>
+
+                    <!-- Video Info - Individual for each video -->
+                    <div class="reel-info">
+                        <div class="reel-username">
+                            @EduSpree
+                        </div>
+                        <div class="reel-description">${video.description}</div>
+                        <div class="reel-music">🎵 EduSpree • ${video.viewCount} views</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load videos from playlist
+        async function loadReels() {
+            try {
+                console.log('🚀 Loading EduSpree from your playlist...');
+                
+                videos = await fetchPlaylistVideos();
+                console.log(`📱 Loaded ${videos.length} videos for reels feed`);
+
+                const container = document.getElementById('reelsContainer');
+                
+                if (videos.length === 0) {
+                    container.innerHTML = `
+                        <div class="reel">
+                            <div class="loading">
+                                <div>No videos found in playlist</div>
+                                <div style="font-size: 12px; margin-top: 8px; color: #ff6b6b;">
+                                    Check playlist ID: ${PLAYLIST_ID}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Create all reels with individual video info
+                const reelsHTML = videos.map((video, index) => createReel(video, index)).join('');
+                container.innerHTML = reelsHTML;
+
+                // Setup scrolling detection
+                setupScrolling();
+
+                console.log('🎉 EduSpree playlist reels ready!');
+                console.log(`📊 Total videos loaded: ${videos.length}`);
+                
+                // Log first few videos for debugging
+                videos.slice(0, 3).forEach((video, index) => {
+                    console.log(`📹 Video ${index + 1}: "${video.title}" - ${video.viewCount} views - ${video.likeCount} likes`);
+                });
+
+            } catch (error) {
+                console.error('💥 Critical error:', error);
+                document.getElementById('reelsContainer').innerHTML = `
+                    <div class="reel">
+                        <div class="loading">
+                            <div>Failed to load playlist 😞</div>
+                            <div style="font-size: 12px; margin-top: 8px;">
+                                Error: ${error.message}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Setup scrolling functionality - simplified since each reel has its own info
+        function setupScrolling() {
+            const container = document.getElementById('reelsContainer');
+            let scrollTimeout;
+
+            container.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                
+                scrollTimeout = setTimeout(() => {
+                    const scrollTop = container.scrollTop;
+                    const containerHeight = container.clientHeight;
+                    const newIndex = Math.round(scrollTop / containerHeight);
+                    
+                    if (newIndex !== currentVideoIndex && newIndex >= 0 && newIndex < videos.length) {
+                        console.log(`📱 Scrolled to video ${newIndex + 1}/${videos.length}: ${videos[newIndex].title}`);
+                        currentVideoIndex = newIndex;
+                    }
+                }, 150);
+            });
+        }
+
+        // FIXED: Like button with specific video index
+        function toggleLike(index) {
+            const reel = document.querySelector(`[data-index="${index}"]`);
+            if (!reel) return;
+
+            const likeBtn = reel.querySelector('.action-button');
+            if (!likeBtn) return;
+
+            if (likeBtn.textContent === '♡') {
+                likeBtn.textContent = '❤️';
+                likeBtn.style.color = '#ed4956';
+            } else {
+                likeBtn.textContent = '♡';
+                likeBtn.style.color = 'white';
+            }
+        }
+
+        // FIXED: Bookmark with specific video index
+        function bookmarkVideo(index) {
+            const video = videos[index];
+            if (!video) return;
+
+            const bookmarks = JSON.parse(localStorage.getItem('eduSpreeBookmarks') || '[]');
+            const isBookmarked = bookmarks.some(b => b.id === video.id);
+            
+            if (!isBookmarked) {
+                bookmarks.push({
+                    id: video.id,
+                    title: video.title,
+                    description: video.description,
+                    bookmarkedAt: new Date().toISOString()
+                });
+                localStorage.setItem('eduSpreeBookmarks', JSON.stringify(bookmarks));
+                alert('Video bookmarked! ⭐');
+            } else {
+                alert('Video already bookmarked!');
+            }
+        }
+
+        // Navigation functions
+        function goBack() {
+            window.history.back() || (window.location.href = '/');
+        }
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            const container = document.getElementById('reelsContainer');
+            if (!container || !videos.length) return;
+
+            const containerHeight = container.clientHeight;
+
+            if (e.key === 'ArrowUp' && currentVideoIndex > 0) {
+                currentVideoIndex--;
+                container.scrollTo({ top: currentVideoIndex * containerHeight, behavior: 'smooth' });
+            } else if (e.key === 'ArrowDown' && currentVideoIndex < videos.length - 1) {
+                currentVideoIndex++;
+                container.scrollTo({ top: currentVideoIndex * containerHeight, behavior: 'smooth' });
+            }
+        });
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('📱 EduSpree initializing...');
+            console.log('🎬 Target playlist:', PLAYLIST_ID);
+            loadReels();
+        });
+
+        // Debug utilities
+        window.EduSpreeDebug = {
+            videos: () => videos,
+            currentIndex: () => currentVideoIndex,
+            currentVideo: () => videos[currentVideoIndex],
+            allVideoInfo: () => videos.map((v, i) => ({
+                index: i,
+                title: v.title,
+                description: v.description,
+                views: v.viewCount,
+                likes: v.likeCount
+            })),
+            playlistId: PLAYLIST_ID,
+            reloadPlaylist: () => loadReels(),
+            getBookmarks: () => JSON.parse(localStorage.getItem('eduSpreeBookmarks') || '[]'),
+            testVideo: (index) => {
+                if (videos[index]) {
+                    console.log('Testing video:', videos[index]);
+                    window.open(videos[index].embedUrl.replace('autoplay=1', 'autoplay=0'), '_blank');
+                }
+            }
+        };
+    </script>
+</body>
+</html>

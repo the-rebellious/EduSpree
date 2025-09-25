@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpree - Marketplace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+             text-decoration: none !important;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Desktop Container - Phone Resolution */
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background: #fafafa;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header - Balance & Navigation */
+        .marketplace-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 16px 16px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .back-btn {
+            color: white;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .cart-btn {
+            color: white;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .balance-section {
+            background: rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .balance-amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            background: white;
+            padding: 16px 0 8px;
+            border-bottom: 1px solid #efefef;
+            flex-shrink: 0;
+        }
+
+        .categories-scroll {
+            display: flex;
+            gap: 12px;
+            padding: 0 16px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-btn {
+            background: #f8f9fa;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #8e8e8e;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .category-btn.active {
+            background: #0095f6;
+            color: white;
+        }
+
+        /* Marketplace Content */
+        .marketplace-content {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Featured Section */
+        .featured-section {
+            background: white;
+            padding: 20px 16px;
+            border-bottom: 8px solid #fafafa;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .featured-item {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ff4757;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .featured-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .featured-desc {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .featured-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-tag {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .claim-btn {
+            background: rgba(255,255,255,0.3);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .claim-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        /* Items Grid */
+        .items-section {
+            background: white;
+            padding: 20px 16px;
+            border-bottom: 8px solid #fafafa;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .item-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .item-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .item-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 8px;
+        }
+
+        .item-desc {
+            font-size: 12px;
+            color: #8e8e8e;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .item-price {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #0095f6;
+            margin-bottom: 12px;
+        }
+
+        .buy-btn {
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: #1877f2;
+        }
+
+        .buy-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Premium Section */
+        .premium-section {
+            background: white;
+            padding: 20px 16px;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .premium-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            position: relative;
+        }
+
+        .premium-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .premium-desc {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .premium-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #dbdbdb;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            font-size: 24px;
+            color: #262626;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .nav-btn.active {
+            opacity: 1;
+            color: #0095f6;
+        }
+
+        .nav-btn:hover {
+            opacity: 1;
+        }
+
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            body {
+                background: #fafafa;
+                align-items: stretch;
+                min-height: 100vh;
+            }
+
+            .app-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* Hide scrollbar */
+        .marketplace-content::-webkit-scrollbar,
+        .categories-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .marketplace-content,
+        .categories-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animations */
+        @keyframes purchaseSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .purchase-animation {
+            animation: purchaseSuccess 0.4s ease;
+        }
+
+        /* Purchase Modal */
+        .purchase-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            max-width: 280px;
+            margin: 0 20px;
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: #8e8e8e;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with Balance -->
+        <div class="marketplace-header">
+            <div class="header-top">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <div class="page-title">Marketplace</div>
+
+            </div>
+            <div class="balance-section">
+                <div class="balance-amount" id="userBalance">2,847</div>
+                <div class="balance-label">Merit Points Available</div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-section">
+            <div class="categories-scroll">
+                <button class="category-btn active" onclick="filterCategory('all')">All</button>
+                <button class="category-btn" onclick="filterCategory('educational')">📚 Educational</button>
+                <button class="category-btn" onclick="filterCategory('tech')">💻 Tech</button>
+                <button class="category-btn" onclick="filterCategory('gift-cards')">🎁 Gift Cards</button>
+                <button class="category-btn" onclick="filterCategory('premium')">⭐ Premium</button>
+            </div>
+        </div>
+
+        <!-- Marketplace Content -->
+        <div class="marketplace-content" id="marketplaceContent">
+            <!-- Featured Item -->
+            <div class="featured-section">
+                <div class="section-title">
+                    🔥 Featured Deal
+                </div>
+                <div class="featured-item">
+                    <div class="featured-badge">LIMITED</div>
+                    <div class="featured-title">Premium Study Bundle</div>
+                    <div class="featured-desc">Access to all premium courses + 1-on-1 mentoring sessions</div>
+                    <div class="featured-price">
+                        <div class="price-tag">💎 1,500 pts</div>
+                        <button class="claim-btn" onclick="purchaseItem('premium-bundle', 1500)">Claim Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Educational Items -->
+            <div class="items-section">
+                <div class="section-title">
+                    📚 Educational Rewards
+                </div>
+                <div class="items-grid">
+                    <div class="item-card" data-category="educational">
+                        <div class="popular-badge">🔥</div>
+                        <div class="item-icon">📖</div>
+                        <div class="item-name">Study Guide Access</div>
+                        <div class="item-desc">Unlock premium study materials for 30 days</div>
+                        <div class="item-price">💎 200</div>
+                        <button class="buy-btn" onclick="purchaseItem('study-guide', 200)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="educational">
+                        <div class="item-icon">🎓</div>
+                        <div class="item-name">Certificate</div>
+                        <div class="item-desc">Official completion certificate for courses</div>
+                        <div class="item-price">💎 150</div>
+                        <button class="buy-btn" onclick="purchaseItem('certificate', 150)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="educational">
+                        <div class="item-icon">👨‍🏫</div>
+                        <div class="item-name">1-on-1 Tutoring</div>
+                        <div class="item-desc">60-minute session with expert tutor</div>
+                        <div class="item-price">💎 500</div>
+                        <button class="buy-btn" onclick="purchaseItem('tutoring', 500)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="educational">
+                        <div class="item-icon">📊</div>
+                        <div class="item-name">Progress Analytics</div>
+                        <div class="item-desc">Detailed learning analytics for 1 month</div>
+                        <div class="item-price">💎 100</div>
+                        <button class="buy-btn" onclick="purchaseItem('analytics', 100)">Purchase</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Items -->
+            <div class="items-section">
+                <div class="section-title">
+                    💻 Tech & Gadgets
+                </div>
+                <div class="items-grid">
+                    <div class="item-card" data-category="tech">
+                        <div class="popular-badge">⭐</div>
+                        <div class="item-icon">📱</div>
+                        <div class="item-name">Phone Accessories</div>
+                        <div class="item-desc">PopSocket, phone case, or screen protector</div>
+                        <div class="item-price">💎 300</div>
+                        <button class="buy-btn" onclick="purchaseItem('phone-accessories', 300)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="tech">
+                        <div class="item-icon">🎧</div>
+                        <div class="item-name">Wireless Earbuds</div>
+                        <div class="item-desc">Bluetooth earbuds perfect for studying</div>
+                        <div class="item-price">💎 800</div>
+                        <button class="buy-btn" onclick="purchaseItem('earbuds', 800)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="tech">
+                        <div class="item-icon">🖥️</div>
+                        <div class="item-name">Monitor Stand</div>
+                        <div class="item-desc">Ergonomic laptop/monitor stand</div>
+                        <div class="item-price">💎 600</div>
+                        <button class="buy-btn" onclick="purchaseItem('monitor-stand', 600)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="tech">
+                        <div class="item-icon">⌨️</div>
+                        <div class="item-name">Mechanical Keyboard</div>
+                        <div class="item-desc">Compact mechanical keyboard for coding</div>
+                        <div class="item-price">💎 1,200</div>
+                        <button class="buy-btn" onclick="purchaseItem('keyboard', 1200)">Purchase</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gift Cards -->
+            <div class="items-section">
+                <div class="section-title">
+                    🎁 Gift Cards
+                </div>
+                <div class="items-grid">
+                    <div class="item-card" data-category="gift-cards">
+                        <div class="item-icon">☕</div>
+                        <div class="item-name">Starbucks $10</div>
+                        <div class="item-desc">Perfect for study sessions</div>
+                        <div class="item-price">💎 400</div>
+                        <button class="buy-btn" onclick="purchaseItem('starbucks-10', 400)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="gift-cards">
+                        <div class="item-icon">🛒</div>
+                        <div class="item-name">Amazon $25</div>
+                        <div class="item-desc">Amazon gift card for books & supplies</div>
+                        <div class="item-price">💎 1,000</div>
+                        <button class="buy-btn" onclick="purchaseItem('amazon-25', 1000)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="gift-cards">
+                        <div class="item-icon">🎮</div>
+                        <div class="item-name">Steam $20</div>
+                        <div class="item-desc">Steam wallet code for games</div>
+                        <div class="item-price">💎 800</div>
+                        <button class="buy-btn" onclick="purchaseItem('steam-20', 800)">Purchase</button>
+                    </div>
+                    <div class="item-card" data-category="gift-cards">
+                        <div class="item-icon">🍕</div>
+                        <div class="item-name">Food Delivery $15</div>
+                        <div class="item-desc">Uber Eats or DoorDash credit</div>
+                        <div class="item-price">💎 600</div>
+                        <button class="buy-btn" onclick="purchaseItem('food-delivery', 600)">Purchase</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Items -->
+            <div class="premium-section">
+                <div class="section-title">
+                    ⭐ Premium Rewards
+                </div>
+                <div class="premium-grid">
+                    <div class="premium-card" data-category="premium">
+                        <div class="premium-title">iPad Pro Giveaway Entry</div>
+                        <div class="premium-desc">Enter monthly drawing for latest iPad Pro (128GB)</div>
+                        <div class="premium-price">
+                            <div class="price-value">💎 2,000</div>
+                            <button class="claim-btn" onclick="purchaseItem('ipad-entry', 2000)">Enter Draw</button>
+                        </div>
+                    </div>
+                    <div class="premium-card" data-category="premium">
+                        <div class="premium-title">MacBook Air Giveaway</div>
+                        <div class="premium-desc">Quarterly giveaway entry for MacBook Air M2</div>
+                        <div class="premium-price">
+                            <div class="price-value">💎 5,000</div>
+                            <button class="claim-btn" onclick="purchaseItem('macbook-entry', 5000)">Enter Draw</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Purchase Success Modal -->
+        <div class="purchase-modal" id="purchaseModal">
+            <div class="modal-content">
+                <div class="modal-icon">🎉</div>
+                <div class="modal-title">Purchase Successful!</div>
+                <div class="modal-desc" id="modalDesc">Your item has been added to your account.</div>
+                <button class="modal-btn" onclick="closePurchaseModal()">Awesome!</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a class="nav-btn" onclick="goBack()">🏠</a>
+                <a class="nav-btn" href="">🔍</a>
+                <a class="nav-btn" href="plus.html">➕</a>
+                <a class="nav-btn" href="bites.html">📖</a>
+                <a class="nav-btn" href="profile.html">👤</a>
+        </nav>
+    </div>
+
+    <script>
+        // User data and marketplace state
+        let userBalance = 2847;
+        let cartItems = [];
+        let purchaseHistory = [];
+
+        // Sample marketplace items
+        const marketplaceItems = {
+            'study-guide': { name: 'Study Guide Access', price: 200, category: 'educational' },
+            'certificate': { name: 'Certificate', price: 150, category: 'educational' },
+            'tutoring': { name: '1-on-1 Tutoring', price: 500, category: 'educational' },
+            'analytics': { name: 'Progress Analytics', price: 100, category: 'educational' },
+            'phone-accessories': { name: 'Phone Accessories', price: 300, category: 'tech' },
+            'earbuds': { name: 'Wireless Earbuds', price: 800, category: 'tech' },
+            'monitor-stand': { name: 'Monitor Stand', price: 600, category: 'tech' },
+            'keyboard': { name: 'Mechanical Keyboard', price: 1200, category: 'tech' },
+            'starbucks-10': { name: 'Starbucks $10', price: 400, category: 'gift-cards' },
+            'amazon-25': { name: 'Amazon $25', price: 1000, category: 'gift-cards' },
+            'steam-20': { name: 'Steam $20', price: 800, category: 'gift-cards' },
+            'food-delivery': { name: 'Food Delivery $15', price: 600, category: 'gift-cards' },
+            'premium-bundle': { name: 'Premium Study Bundle', price: 1500, category: 'premium' },
+            'ipad-entry': { name: 'iPad Pro Giveaway Entry', price: 2000, category: 'premium' },
+            'macbook-entry': { name: 'MacBook Air Giveaway', price: 5000, category: 'premium' }
+        };
+
+        // Initialize marketplace
+        function initializeMarketplace() {
+            updateBalanceDisplay();
+            updateCartBadge();
+            console.log('🛒 EduSpree Marketplace initialized');
+        }
+
+        // Update balance display
+        function updateBalanceDisplay() {
+            document.getElementById('userBalance').textContent = userBalance.toLocaleString();
+            
+            // Update buy button states based on balance
+            document.querySelectorAll('.buy-btn, .claim-btn').forEach(btn => {
+                const price = parseInt(btn.getAttribute('onclick').match(/\d+/)[0]);
+                if (userBalance < price) {
+                    btn.disabled = true;
+                    btn.textContent = 'Insufficient Points';
+                    btn.style.background = '#ccc';
+                } else {
+                    btn.disabled = false;
+                    btn.style.background = '#0095f6';
+                    if (btn.classList.contains('claim-btn')) {
+                        btn.textContent = 'Claim Now';
+                    } else {
+                        btn.textContent = 'Purchase';
+                    }
+                }
+            });
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            document.getElementById('cartBadge').textContent = cartItems.length;
+        }
+
+        // Purchase item function
+        function purchaseItem(itemId, price) {
+            if (userBalance >= price) {
+                // Deduct points
+                userBalance -= price;
+                
+                // Add to purchase history
+                const item = marketplaceItems[itemId];
+                purchaseHistory.push({
+                    id: itemId,
+                    name: item.name,
+                    price: price,
+                    date: new Date(),
+                    category: item.category
+                });
+
+                // Update displays
+                updateBalanceDisplay();
+                
+                // Show success modal
+                showPurchaseSuccess(item.name, price);
+                
+                // Add purchase animation
+                event.target.classList.add('purchase-animation');
+                setTimeout(() => {
+                    event.target.classList.remove('purchase-animation');
+                }, 400);
+
+                console.log(`✅ Purchased ${item.name} for ${price} points. New balance: ${userBalance}`);
+            } else {
+                alert(`Insufficient points! You need ${price} points but only have ${userBalance}.`);
+            }
+        }
+
+        // Show purchase success modal
+        function showPurchaseSuccess(itemName, price) {
+            const modal = document.getElementById('purchaseModal');
+            const desc = document.getElementById('modalDesc');
+            
+            desc.textContent = `You successfully purchased ${itemName} for ${price} merit points!`;
+            modal.style.display = 'flex';
+        }
+
+        // Close purchase modal
+        function closePurchaseModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+        }
+
+        // Filter items by category
+        function filterCategory(category) {
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide items based on category
+            const items = document.querySelectorAll('.item-card, .featured-item, .premium-card');
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = 'block';
+                    if (item.closest('.items-section, .featured-section, .premium-section')) {
+                        item.closest('.items-section, .featured-section, .premium-section').style.display = 'block';
+                    }
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Hide sections if no items visible
+            document.querySelectorAll('.items-section, .featured-section, .premium-section').forEach(section => {
+                const visibleItems = section.querySelectorAll('.item-card:not([style*="display: none"]), .featured-item:not([style*="display: none"]), .premium-card:not([style*="display: none"])');
+                if (visibleItems.length === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+
+            console.log(`🔍 Filtered by category: ${category}`);
+        }
+
+        // Open cart (placeholder)
+        function openCart() {
+            alert(`🛒 Cart functionality coming soon!\n\nCurrent purchases: ${purchaseHistory.length}\nTotal spent: ${purchaseHistory.reduce((sum, item) => sum + item.price, 0)} points`);
+        }
+
+        // Navigation
+        function goBack() {
+            window.history.back() || (window.location.href = '/');
+        }
+
+        // Demo functions for testing
+        function addDemoPoints(amount = 500) {
+            userBalance += amount;
+            updateBalanceDisplay();
+            document.getElementById('userBalance').classList.add('purchase-animation');
+            setTimeout(() => {
+                document.getElementById('userBalance').classList.remove('purchase-animation');
+            }, 400);
+            console.log(`💰 Added ${amount} demo points! New balance: ${userBalance}`);
+        }
+
+        function resetMarketplace() {
+            userBalance = 2847;
+            cartItems = [];
+            purchaseHistory = [];
+            updateBalanceDisplay();
+            updateCartBadge();
+            console.log('🔄 Marketplace reset to initial state');
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🛒 EduSpree Marketplace loading...');
+            initializeMarketplace();
+        });
+
+        // Debug utilities
+        window.EduSpreeMarketplace = {
+            balance: () => userBalance,
+            addPoints: addDemoPoints,
+            purchaseHistory: () => purchaseHistory,
+            reset: resetMarketplace,
+            items: marketplaceItems
+        };
+
+        // Close modal when clicking outside
+        document.getElementById('purchaseModal').addEventListener('click', (e) => {
+            if (e.target.id === 'purchaseModal') {
+                closePurchaseModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpree - Create Post</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none !important;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Desktop Container - Phone Resolution */
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .create-header {
+            background: white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 15px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: #262626;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .create-title {
+            color: #262626;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Main Content */
+        .create-content {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px 16px;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px dashed #dbdbdb;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 24px;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-section:hover {
+            border-color: #0095f6;
+        }
+
+        .upload-section.dragover {
+            border-color: #0095f6;
+            background: #f0f8ff;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: #8e8e8e;
+        }
+
+        .upload-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 8px;
+        }
+
+        .upload-subtitle {
+            font-size: 14px;
+            color: #8e8e8e;
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Video Preview */
+        .video-preview {
+            background: #000;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            position: relative;
+            display: none;
+        }
+
+        .preview-video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .remove-video {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #262626;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0095f6;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: #8e8e8e;
+            margin-top: 4px;
+        }
+
+        /* Category Selection */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .category-item {
+            background: #f8f9fa;
+            border: 2px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-item:hover {
+            border-color: #0095f6;
+        }
+
+        .category-item.selected {
+            border-color: #0095f6;
+            background: #f0f8ff;
+        }
+
+        .category-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .category-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #262626;
+        }
+
+        /* Submission Status */
+        .submission-status {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .status-icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #dbdbdb;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            font-size: 24px;
+            color: #262626;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-btn.active {
+            opacity: 1;
+            color: #0095f6;
+        }
+
+        .nav-btn:hover {
+            opacity: 1;
+        }
+
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            body {
+                background: #f0f2f5;
+                align-items: stretch;
+                min-height: 100vh;
+            }
+
+            .app-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* Hide scrollbar */
+        .create-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .create-content {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Loading Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #0095f6;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            max-width: 280px;
+            margin: 0 20px;
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 14px;
+            color: #8e8e8e;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="create-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="create-title">Create Post</div>
+            <button class="submit-btn" id="submitBtn" onclick="submitPost()" disabled>
+                <span id="submitText">Submit</span>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="create-content">
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection" onclick="triggerFileInput()">
+                <div class="upload-icon">📹</div>
+                <div class="upload-title">Upload Your Educational Video</div>
+                <div class="upload-subtitle">Choose a video file to share with your teachers</div>
+                <button class="upload-btn" type="button">Select Video</button>
+                <input type="file" id="videoInput" class="hidden" accept="video/*" onchange="handleFileSelect(event)">
+            </div>
+
+            <!-- Video Preview -->
+            <div class="video-preview" id="videoPreview">
+                <video class="preview-video" id="previewVideo" controls muted></video>
+                <button class="remove-video" onclick="removeVideo()">×</button>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group">
+                <label class="form-label" for="videoTitle">Title *</label>
+                <input type="text" id="videoTitle" class="form-input" placeholder="Enter video title" maxlength="100" oninput="updateSubmitButton()">
+                <div class="char-count"><span id="titleCount">0</span>/100</div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label class="form-label" for="videoDescription">Description</label>
+                <textarea id="videoDescription" class="form-input form-textarea" placeholder="Describe your educational content..." maxlength="500" oninput="updateCharCount('videoDescription', 'descCount')"></textarea>
+                <div class="char-count"><span id="descCount">0</span>/500</div>
+            </div>
+
+            <!-- Category Selection -->
+            <div class="form-group">
+                <label class="form-label">Subject Category *</label>
+                <div class="category-grid">
+                    <div class="category-item" onclick="selectCategory(this, 'math')">
+                        <div class="category-icon">🧮</div>
+                        <div class="category-name">Mathematics</div>
+                    </div>
+                    <div class="category-item" onclick="selectCategory(this, 'science')">
+                        <div class="category-icon">🔬</div>
+                        <div class="category-name">Science</div>
+                    </div>
+                    <div class="category-item" onclick="selectCategory(this, 'english')">
+                        <div class="category-icon">📚</div>
+                        <div class="category-name">English</div>
+                    </div>
+                    <div class="category-item" onclick="selectCategory(this, 'history')">
+                        <div class="category-icon">🏛️</div>
+                        <div class="category-name">History</div>
+                    </div>
+                    <div class="category-item" onclick="selectCategory(this, 'programming')">
+                        <div class="category-icon">💻</div>
+                        <div class="category-name">Programming</div>
+                    </div>
+                    <div class="category-item" onclick="selectCategory(this, 'other')">
+                        <div class="category-icon">📖</div>
+                        <div class="category-name">Other</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="form-group">
+                <label class="form-label" for="videoTags">Tags (comma separated)</label>
+                <input type="text" id="videoTags" class="form-input" placeholder="tutorial, learning, education" maxlength="200">
+                <div class="char-count"><span id="tagsCount">0</span>/200</div>
+            </div>
+
+            <!-- Submission Guidelines -->
+            <div class="submission-status">
+                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                    <span class="status-icon">ℹ️</span>
+                    <strong>Submission Guidelines</strong>
+                </div>
+                <div style="font-size: 12px; line-height: 1.4;">
+                    • Videos will be reviewed by teachers before going live<br>
+                    • Educational content only - no inappropriate material<br>
+                    • Must be original content or properly attributed<br>
+                    • Review process takes 24-48 hours
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="success-modal" id="successModal">
+            <div class="modal-content">
+                <div class="modal-icon">🎉</div>
+                <div class="modal-title">Submission Successful!</div>
+                <div class="modal-desc">Your video has been submitted for teacher review. You'll be notified once it's approved!</div>
+                <button class="modal-btn" onclick="closeSuccessModal()">Got it!</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a class="nav-btn" href="index.html">🏠</a>
+            <a class="nav-btn" href="">🔍</a>
+            <a class="nav-btn active" href="plus.html">➕</a>
+            <a class="nav-btn" href="bites.html">📖</a>
+            <a class="nav-btn" href="profile.html">👤</a>
+        </nav>
+    </div>
+
+    <script>
+        // Submission data
+        let selectedVideo = null;
+        let selectedCategory = null;
+        let submissions = JSON.parse(localStorage.getItem('eduSpreeSubmissions') || '[]');
+
+        // File input trigger
+        function triggerFileInput() {
+            document.getElementById('videoInput').click();
+        }
+
+        // Handle file selection
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            if (!file.type.startsWith('video/')) {
+                alert('Please select a valid video file!');
+                return;
+            }
+
+            // Validate file size (50MB max)
+            const maxSize = 50 * 1024 * 1024; // 50MB
+            if (file.size > maxSize) {
+                alert('Video file must be less than 50MB!');
+                return;
+            }
+
+            selectedVideo = file;
+            
+            // Show preview
+            const preview = document.getElementById('videoPreview');
+            const video = document.getElementById('previewVideo');
+            const uploadSection = document.getElementById('uploadSection');
+            
+            const videoUrl = URL.createObjectURL(file);
+            video.src = videoUrl;
+            
+            preview.style.display = 'block';
+            uploadSection.style.display = 'none';
+            
+            updateSubmitButton();
+            
+            console.log(`📹 Video selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)}MB)`);
+        }
+
+        // Remove video
+        function removeVideo() {
+            selectedVideo = null;
+            
+            const preview = document.getElementById('videoPreview');
+            const video = document.getElementById('previewVideo');
+            const uploadSection = document.getElementById('uploadSection');
+            const input = document.getElementById('videoInput');
+            
+            preview.style.display = 'none';
+            uploadSection.style.display = 'block';
+            video.src = '';
+            input.value = '';
+            
+            updateSubmitButton();
+        }
+
+        // Select category
+        function selectCategory(element, category) {
+            // Remove previous selection
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add selection to clicked item
+            element.classList.add('selected');
+            selectedCategory = category;
+            
+            updateSubmitButton();
+            console.log(`📚 Category selected: ${category}`);
+        }
+
+        // Update character count
+        function updateCharCount(inputId, countId) {
+            const input = document.getElementById(inputId);
+            const count = document.getElementById(countId);
+            const length = input.value.length;
+            const maxLength = input.getAttribute('maxlength');
+            
+            count.textContent = length;
+            
+            // Update title count specifically
+            if (inputId === 'videoTitle') {
+                document.getElementById('titleCount').textContent = length;
+                updateSubmitButton();
+            }
+            
+            if (inputId === 'videoTags') {
+                document.getElementById('tagsCount').textContent = length;
+            }
+        }
+
+        // Update submit button state
+        function updateSubmitButton() {
+            const submitBtn = document.getElementById('submitBtn');
+            const title = document.getElementById('videoTitle').value.trim();
+            
+            const canSubmit = selectedVideo && title.length > 0 && selectedCategory;
+            
+            submitBtn.disabled = !canSubmit;
+            submitBtn.style.opacity = canSubmit ? '1' : '0.5';
+        }
+
+        // Submit post
+        async function submitPost() {
+            if (!selectedVideo || !selectedCategory) {
+                alert('Please complete all required fields!');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.innerHTML = '<span class="loading-spinner"></span>Submitting...';
+
+            try {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
+                // Create submission object
+                const submission = {
+                    id: Date.now().toString(),
+                    title: document.getElementById('videoTitle').value.trim(),
+                    description: document.getElementById('videoDescription').value.trim(),
+                    category: selectedCategory,
+                    tags: document.getElementById('videoTags').value.trim().split(',').map(tag => tag.trim()).filter(tag => tag),
+                    fileName: selectedVideo.name,
+                    fileSize: selectedVideo.size,
+                    submittedAt: new Date().toISOString(),
+                    status: 'pending', // pending, approved, rejected
+                    reviewedAt: null,
+                    reviewNotes: null
+                };
+
+                // Save to localStorage
+                submissions.push(submission);
+                localStorage.setItem('eduSpreeSubmissions', JSON.stringify(submissions));
+
+                // Show success modal
+                document.getElementById('successModal').style.display = 'flex';
+
+                console.log('✅ Submission successful:', submission);
+
+                // Reset form
+                resetForm();
+
+            } catch (error) {
+                console.error('❌ Submission failed:', error);
+                alert('Submission failed. Please try again!');
+            } finally {
+                // Reset button
+                submitBtn.disabled = false;
+                submitText.textContent = 'Submit';
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            // Clear video
+            removeVideo();
+            
+            // Clear form fields
+            document.getElementById('videoTitle').value = '';
+            document.getElementById('videoDescription').value = '';
+            document.getElementById('videoTags').value = '';
+            
+            // Clear category selection
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            selectedCategory = null;
+            
+            // Reset character counts
+            document.getElementById('titleCount').textContent = '0';
+            document.getElementById('descCount').textContent = '0';
+            document.getElementById('tagsCount').textContent = '0';
+            
+            updateSubmitButton();
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Navigation
+        function goBack() {
+            window.history.back() || (window.location.href = 'bites.html');
+        }
+
+        // Drag and drop functionality
+        function setupDragAndDrop() {
+            const uploadSection = document.getElementById('uploadSection');
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadSection.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadSection.addEventListener(eventName, highlight, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadSection.addEventListener(eventName, unhighlight, false);
+            });
+
+            function highlight(e) {
+                uploadSection.classList.add('dragover');
+            }
+
+            function unhighlight(e) {
+                uploadSection.classList.remove('dragover');
+            }
+
+            uploadSection.addEventListener('drop', handleDrop, false);
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    const event = { target: { files: files } };
+                    handleFileSelect(event);
+                }
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('📱 EduSpree Create Post initializing...');
+            setupDragAndDrop();
+            
+            // Add event listeners for character counting
+            document.getElementById('videoTitle').addEventListener('input', () => updateCharCount('videoTitle', 'titleCount'));
+            document.getElementById('videoDescription').addEventListener('input', () => updateCharCount('videoDescription', 'descCount'));
+            document.getElementById('videoTags').addEventListener('input', () => updateCharCount('videoTags', 'tagsCount'));
+        });
+
+        // Debug utilities
+        window.EduSpreeCreate = {
+            submissions: () => submissions,
+            clearSubmissions: () => {
+                localStorage.removeItem('eduSpreeSubmissions');
+                submissions = [];
+                console.log('🗑️ All submissions cleared');
+            },
+            simulateApproval: (submissionId) => {
+                const submission = submissions.find(s => s.id === submissionId);
+                if (submission) {
+                    submission.status = 'approved';
+                    submission.reviewedAt = new Date().toISOString();
+                    submission.reviewNotes = 'Great educational content!';
+                    localStorage.setItem('eduSpreeSubmissions', JSON.stringify(submissions));
+                    console.log('✅ Submission approved:', submission);
+                }
+            },
+            simulateRejection: (submissionId, reason) => {
+                const submission = submissions.find(s => s.id === submissionId);
+                if (submission) {
+                    submission.status = 'rejected';
+                    submission.reviewedAt = new Date().toISOString();
+                    submission.reviewNotes = reason || 'Content does not meet guidelines';
+                    localStorage.setItem('eduSpreeSubmissions', JSON.stringify(submissions));
+                    console.log('❌ Submission rejected:', submission);
+                }
+            }
+        };
+    </script>
+</body>
+</html>

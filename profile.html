@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSpree - Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+            text-decoration: none !important;
+
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Desktop Container - Phone Resolution */
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background: #fafafa;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header - White Navigation Bar */
+        .profile-header {
+            background: white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 15px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: #262626;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .profile-title {
+            color: #262626;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .settings-btn {
+            color: #262626;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Profile Content */
+        .profile-content {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Profile Info Section */
+        .profile-info {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .level-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: #0095f6;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            border: 3px solid white;
+        }
+
+        .profile-stats {
+            flex: 1;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 16px;
+            font-weight: bold;
+            color: #262626;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #8e8e8e;
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        .points-earned {
+            color: #00a400;
+        }
+
+        .points-spent {
+            color: #ff6b35;
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #262626;
+            margin-bottom: 5px;
+        }
+
+        .profile-bio {
+            font-size: 14px;
+            color: #262626;
+            line-height: 1.4;
+        }
+
+        /* Merit Points Section */
+        .merit-section {
+            background: white;
+            padding: 20px;
+            border-bottom: 8px solid #fafafa;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .merit-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .merit-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .merit-points {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .merit-icon {
+            font-size: 32px;
+        }
+
+        .merit-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .merit-breakdown {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .merit-item {
+            text-align: center;
+        }
+
+        .merit-value {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .merit-earned {
+            color: #4CAF50;
+        }
+
+        .merit-spent {
+            color: #FF9800;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .next-level {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        /* Achievements Section */
+        .achievements-section {
+            background: white;
+            padding: 20px;
+            border-bottom: 8px solid #fafafa;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .achievement-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .badge-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+            transition: transform 0.2s;
+        }
+
+        .badge-icon.earned {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .badge-icon.locked {
+            background: #e1e5e9;
+            color: #8e8e8e;
+        }
+
+        .badge-icon:hover {
+            transform: scale(1.05);
+        }
+
+        .badge-name {
+            font-size: 11px;
+            color: #262626;
+            font-weight: 500;
+        }
+
+        /* Learning Stats Section */
+        .stats-section {
+            background: white;
+            padding: 20px;
+            border-bottom: 8px solid #fafafa;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #262626;
+            margin-bottom: 4px;
+        }
+
+        .stat-description {
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+
+        /* Recent Activity Section */
+        .activity-section {
+            background: white;
+            padding: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0095f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 14px;
+            color: #262626;
+            margin-bottom: 2px;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+
+        .activity-points {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .points-positive {
+            color: #00a400;
+        }
+
+        .points-negative {
+            color: #ff6b35;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #dbdbdb;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            font-size: 24px;
+            color: #262626;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .nav-btn.active {
+            opacity: 1;
+            color: #0095f6;
+        }
+
+        .nav-btn:hover {
+            opacity: 1;
+        }
+
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            body {
+                background: #fafafa;
+                align-items: stretch;
+                min-height: 100vh;
+            }
+
+            .app-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* Hide scrollbar */
+        .profile-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .profile-content {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animations */
+        @keyframes pointsIncrease {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .merit-points.animate {
+            animation: pointsIncrease 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="profile-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="profile-title">Profile</div>
+            <button class="settings-btn">⚙️</button>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content" id="profileContent">
+            <!-- Profile Info -->
+            <div class="profile-info">
+                <div class="profile-top">
+                    <div class="profile-avatar">
+                        JS
+                        <div class="level-badge">15</div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="stat-number" id="postsCount">47</div>
+                                <div class="stat-label">Learning<br>Posts</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number points-earned" id="pointsEarned">3.2K</div>
+                                <div class="stat-label">Points<br>Earned</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number points-spent" id="pointsSpent">386</div>
+                                <div class="stat-label">Points<br>Spent</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-name">John Student 🎓</div>
+                <div class="profile-bio">
+                    Learning enthusiast | Math & Science lover<br>
+                    📚 Currently mastering: JavaScript & Physics<br>
+                    🏆 Streak: 45 days | 💎 Current Balance: 2,847 pts
+                </div>
+            </div>
+
+            <!-- Merit Points Section -->
+            <div class="merit-section">
+                <div class="section-title">
+                    🏆 Merit Points Overview
+                </div>
+                <div class="merit-card">
+                    <div class="merit-top">
+                        <div>
+                            <div class="merit-points" id="currentBalance">2,847</div>
+                            <div class="merit-subtitle">Current Balance</div>
+                        </div>
+                        <div class="merit-icon">💎</div>
+                    </div>
+                    <div class="merit-breakdown">
+                        <div class="merit-item">
+                            <div class="merit-value merit-earned" id="lifetimeEarned">3,233</div>
+                            <div>Total Earned</div>
+                        </div>
+                        <div class="merit-item">
+                            <div class="merit-value merit-spent" id="lifetimeSpent">386</div>
+                            <div>Total Spent</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 68%"></div>
+                    </div>
+                    <div class="next-level">953 points to Level 16 Scholar</div>
+                </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <div class="achievements-section">
+                <div class="section-title">
+                    🏅 Achievements
+                </div>
+                <div class="achievements-grid">
+                    <div class="achievement-badge">
+                        <div class="badge-icon earned">🔥</div>
+                        <div class="badge-name">Streak Master</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon earned">🧮</div>
+                        <div class="badge-name">Math Wizard</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon earned">📚</div>
+                        <div class="badge-name">Bookworm</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon earned">⚡</div>
+                        <div class="badge-name">Quick Learner</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon earned">🎯</div>
+                        <div class="badge-name">Goal Crusher</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon earned">🌟</div>
+                        <div class="badge-name">Rising Star</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon locked">🏆</div>
+                        <div class="badge-name">Champion</div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon locked">👑</div>
+                        <div class="badge-name">Legend</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Stats Section -->
+            <div class="stats-section">
+                <div class="section-title">
+                    📊 Learning Stats
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value" id="studyTime">127h</div>
+                        <div class="stat-description">Study Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value" id="completedLessons">234</div>
+                        <div class="stat-description">Lessons Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-value" id="accuracy">89%</div>
+                        <div class="stat-description">Average Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-value" id="streak">45</div>
+                        <div class="stat-description">Day Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Section -->
+            <div class="activity-section">
+                <div class="section-title">
+                    🎯 Recent Activity
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">🧮</div>
+                    <div class="activity-content">
+                        <div class="activity-text">Completed "Advanced Calculus" quiz</div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+                    <div class="activity-points points-positive">+25 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">🛍️</div>
+                    <div class="activity-content">
+                        <div class="activity-text">Purchased "Premium Study Guide"</div>
+                        <div class="activity-time">5 hours ago</div>
+                    </div>
+                    <div class="activity-points points-negative">-50 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">🏅</div>
+                    <div class="activity-content">
+                        <div class="activity-text">Earned "Quick Learner" badge</div>
+                        <div class="activity-time">1 day ago</div>
+                    </div>
+                    <div class="activity-points points-positive">+75 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">📚</div>
+                    <div class="activity-content">
+                        <div class="activity-text">Finished "JavaScript Basics" course</div>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+                    <div class="activity-points points-positive">+100 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">🎁</div>
+                    <div class="activity-content">
+                        <div class="activity-text">Redeemed "Digital Certificate"</div>
+                        <div class="activity-time">3 days ago</div>
+                    </div>
+                    <div class="activity-points points-negative">-25 pts</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">🔥</div>
+                    <div class="activity-content">
+                        <div class="activity-text">Reached 45-day learning streak</div>
+                        <div class="activity-time">3 days ago</div>
+                    </div>
+                    <div class="activity-points points-positive">+75 pts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a class="nav-btn" onclick="goBack()">🏠</a>
+                <a class="nav-btn" href="">🔍</a>
+                <a class="nav-btn" href="plus.html">➕</a>
+                <a class="nav-btn" href="bites.html">📖</a>
+                <a class="nav-btn active" href="profile.html">👤</a>
+        </nav>
+    </div>
+
+    <script>
+        // Updated user data with merit points focus
+        const userData = {
+            name: "John Student",
+            level: 15,
+            currentBalance: 2847,
+            lifetimeEarned: 3233,
+            lifetimeSpent: 386,
+            pointsToNext: 953,
+            nextLevelName: "Scholar",
+            studyStreak: 45,
+            studyTime: 127,
+            completedLessons: 234,
+            accuracy: 89,
+            posts: 47,
+            achievements: [
+                { id: 'streak', name: 'Streak Master', icon: '🔥', earned: true, description: '30+ day streak' },
+                { id: 'math', name: 'Math Wizard', icon: '🧮', earned: true, description: 'Complete 50 math problems' },
+                { id: 'reader', name: 'Bookworm', icon: '📚', earned: true, description: 'Read 100+ lessons' },
+                { id: 'speed', name: 'Quick Learner', icon: '⚡', earned: true, description: 'Fast completion times' },
+                { id: 'goals', name: 'Goal Crusher', icon: '🎯', earned: true, description: 'Achieve 10 goals' },
+                { id: 'star', name: 'Rising Star', icon: '🌟', earned: true, description: 'Top 10% performer' },
+                { id: 'champion', name: 'Champion', icon: '🏆', earned: false, description: 'Win 5 challenges' },
+                { id: 'legend', name: 'Legend', icon: '👑', earned: false, description: 'Reach Level 25' }
+            ],
+            recentActivity: [
+                { type: 'earn', text: 'Completed "Advanced Calculus" quiz', points: 25, time: '2 hours ago', icon: '🧮' },
+                { type: 'spend', text: 'Purchased "Premium Study Guide"', points: -50, time: '5 hours ago', icon: '🛍️' },
+                { type: 'earn', text: 'Earned "Quick Learner" badge', points: 75, time: '1 day ago', icon: '🏅' },
+                { type: 'earn', text: 'Finished "JavaScript Basics" course', points: 100, time: '2 days ago', icon: '📚' },
+                { type: 'spend', text: 'Redeemed "Digital Certificate"', points: -25, time: '3 days ago', icon: '🎁' },
+                { type: 'earn', text: 'Reached 45-day learning streak', points: 75, time: '3 days ago', icon: '🔥' }
+            ]
+        };
+
+        // Format numbers for display
+        function formatNumber(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+
+        // Initialize profile with updated merit points data
+        function initializeProfile() {
+            // Update merit points stats
+            document.getElementById('currentBalance').textContent = userData.currentBalance.toLocaleString();
+            document.getElementById('lifetimeEarned').textContent = userData.lifetimeEarned.toLocaleString();
+            document.getElementById('lifetimeSpent').textContent = userData.lifetimeSpent.toLocaleString();
+            document.getElementById('pointsEarned').textContent = formatNumber(userData.lifetimeEarned);
+            document.getElementById('pointsSpent').textContent = userData.lifetimeSpent;
+
+            // Update other stats
+            document.getElementById('studyTime').textContent = userData.studyTime + 'h';
+            document.getElementById('completedLessons').textContent = userData.completedLessons;
+            document.getElementById('accuracy').textContent = userData.accuracy + '%';
+            document.getElementById('streak').textContent = userData.studyStreak;
+            document.getElementById('postsCount').textContent = userData.posts;
+
+            // Update level badge
+            document.querySelector('.level-badge').textContent = userData.level;
+
+            // Update progress to next level
+            const progressPercent = ((userData.currentBalance % 1000) / 1000) * 100;
+            document.querySelector('.progress-fill').style.width = progressPercent + '%';
+            document.querySelector('.next-level').textContent = 
+                `${userData.pointsToNext} points to Level ${userData.level + 1} ${userData.nextLevelName}`;
+
+            console.log('✅ Profile initialized with merit points system');
+        }
+
+        // Simulate earning points
+        function earnPoints(amount) {
+            userData.currentBalance += amount;
+            userData.lifetimeEarned += amount;
+            
+            // Update display
+            document.getElementById('currentBalance').textContent = userData.currentBalance.toLocaleString();
+            document.getElementById('lifetimeEarned').textContent = userData.lifetimeEarned.toLocaleString();
+            document.getElementById('pointsEarned').textContent = formatNumber(userData.lifetimeEarned);
+            
+            // Animate current balance
+            const balanceElement = document.getElementById('currentBalance');
+            balanceElement.classList.add('animate');
+            setTimeout(() => {
+                balanceElement.classList.remove('animate');
+            }, 500);
+
+            console.log(`💰 Earned ${amount} points! Balance: ${userData.currentBalance}`);
+        }
+
+        // Simulate spending points
+        function spendPoints(amount) {
+            if (userData.currentBalance >= amount) {
+                userData.currentBalance -= amount;
+                userData.lifetimeSpent += amount;
+                
+                // Update display
+                document.getElementById('currentBalance').textContent = userData.currentBalance.toLocaleString();
+                document.getElementById('lifetimeSpent').textContent = userData.lifetimeSpent.toLocaleString();
+                document.getElementById('pointsSpent').textContent = userData.lifetimeSpent;
+                
+                console.log(`🛍️ Spent ${amount} points! Balance: ${userData.currentBalance}`);
+                return true;
+            } else {
+                console.log(`❌ Insufficient points! Need ${amount}, have ${userData.currentBalance}`);
+                return false;
+            }
+        }
+
+        // Navigation functions
+        function goBack() {
+            window.history.back() || (window.location.href = '/');
+        }
+
+        // Demo functions for testing
+        function demoEarnPoints() {
+            const amounts = [10, 25, 50, 75, 100];
+            const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
+            earnPoints(randomAmount);
+        }
+
+        function demoSpendPoints() {
+            const amounts = [15, 25, 35, 50];
+            const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
+            spendPoints(randomAmount);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('📱 EduSpree Profile loading...');
+            initializeProfile();
+        });
+
+        // Debug utilities
+        window.EduSpreeProfile = {
+            userData: userData,
+            earnPoints: demoEarnPoints,
+            spendPoints: demoSpendPoints,
+            getBalance: () => userData.currentBalance,
+            getStats: () => {
+                return {
+                    level: userData.level,
+                    balance: userData.currentBalance,
+                    earned: userData.lifetimeEarned,
+                    spent: userData.lifetimeSpent,
+                    streak: userData.studyStreak
+                };
+            }
+        };
+
+        // Auto-demo (remove in production)
+        setTimeout(() => {
+            console.log('🎮 Demo mode: Random point transactions every 15 seconds');
+            setInterval(() => {
+                if (Math.random() > 0.3) {
+                    demoEarnPoints();
+                } else {
+                    demoSpendPoints();
+                }
+            }, 15000);
+        }, 5000);
+    </script>
+</body>
+</html>
